@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { services, site } from "@/lib/content";
+import Magnetic from "./ui/Magnetic";
 
 // Optional: set NEXT_PUBLIC_FORM_ENDPOINT (e.g. a Formspree URL) in .env.local.
 // When empty, the form falls back to opening the visitor's email app (mailto:).
@@ -12,6 +13,7 @@ type Status = { text: string; tone: "info" | "ok" | "error" } | null;
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>(null);
   const [invalid, setInvalid] = useState<Record<string, boolean>>({});
+  const [sending, setSending] = useState(false);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -26,6 +28,7 @@ export default function ContactForm() {
     setInvalid(errors);
     if (Object.values(errors).some(Boolean)) {
       setStatus({ text: "Please fill in all fields with a valid email.", tone: "error" });
+      form.querySelector<HTMLElement>(".invalid")?.focus();
       return;
     }
 
@@ -39,6 +42,7 @@ export default function ContactForm() {
       return;
     }
 
+    setSending(true);
     setStatus({ text: "Sending…", tone: "info" });
     try {
       const res = await fetch(FORM_ENDPOINT, {
@@ -51,22 +55,24 @@ export default function ContactForm() {
       setStatus({ text: "Thanks! We'll get back to you within one business day.", tone: "ok" });
     } catch {
       setStatus({ text: `Something went wrong. Please email us at ${site.email}.`, tone: "error" });
+    } finally {
+      setSending(false);
     }
   }
 
   const cls = (field: string) => (invalid[field] ? "invalid" : undefined);
 
   return (
-    <form className="contact-form reveal" onSubmit={onSubmit} noValidate>
+    <form className="contact-form reveal" style={{ "--i": 1 } as React.CSSProperties} onSubmit={onSubmit} noValidate>
       <div className="field">
         <label htmlFor="name">Name</label>
-        <input id="name" name="name" type="text" autoComplete="name" required className={cls("name")} />
+        <input id="name" name="name" type="text" autoComplete="name" required className={cls("name")} aria-invalid={invalid.name || undefined} />
       </div>
       <div className="field">
         <label htmlFor="email">Work email</label>
-        <input id="email" name="email" type="email" autoComplete="email" required className={cls("email")} />
+        <input id="email" name="email" type="email" autoComplete="email" required className={cls("email")} aria-invalid={invalid.email || undefined} />
       </div>
-      <div className="field">
+      <div className="field full">
         <label htmlFor="service">What do you need?</label>
         <select id="service" name="service">
           {services.map((s) => (
@@ -75,14 +81,20 @@ export default function ContactForm() {
           <option>Something else</option>
         </select>
       </div>
-      <div className="field">
+      <div className="field full">
         <label htmlFor="message">Project details</label>
-        <textarea id="message" name="message" rows={4} required className={cls("message")} />
+        <textarea id="message" name="message" rows={3} required className={cls("message")} aria-invalid={invalid.message || undefined} />
       </div>
-      <button type="submit" className="btn btn-primary btn-block">Send message</button>
-      <p className={`form-note${status ? ` ${status.tone}` : ""}`} role="status" aria-live="polite">
-        {status?.text}
-      </p>
+      <div className="form-foot">
+        <p className={`form-note${status ? ` ${status.tone}` : ""}`} role="status" aria-live="polite">
+          {status?.text}
+        </p>
+        <Magnetic>
+          <button type="submit" className="btn btn-accent" disabled={sending}>
+            Send message <span className="arrow" aria-hidden="true">↗</span>
+          </button>
+        </Magnetic>
+      </div>
     </form>
   );
 }

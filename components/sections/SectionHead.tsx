@@ -1,17 +1,32 @@
+import type { ReactNode } from "react";
+
+/** Editorial section head: section number + label on the left, serif title across the remaining columns. */
 export default function SectionHead({
-  eyebrow,
+
+  index,
+  label,
   title,
   children,
+  aside,
+  id,
 }: {
-  eyebrow: string;
+  index: string;
+  label: string;
   title: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
+  aside?: ReactNode;
+  id?: string;
 }) {
   return (
-    <header className="section-head reveal">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-      {children && <p>{children}</p>}
+    <header className={`sec-head${aside ? " has-aside" : ""}`}>
+      <span className="label reveal">
+        <span className="sec-num">{index}</span> — {label}
+      </span>
+      <h2 id={id} className="reveal" style={{ "--i": 1 } as React.CSSProperties}>{title}</h2>
+      {children && (
+        <p className="reveal" style={{ "--i": 2 } as React.CSSProperties}>{children}</p>
+      )}
+      {aside && <div className="sec-aside reveal" style={{ "--i": 3 } as React.CSSProperties}>{aside}</div>}
     </header>
   );
 }

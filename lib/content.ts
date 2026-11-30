@@ -10,11 +10,122 @@ export const site = {
 };
 
 export const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#automation", label: "Automation" },
-  { href: "#process", label: "Process" },
-  { href: "#testimonials", label: "Clients" },
+  { href: "#services", label: "Services", num: "01" },
+  { href: "#automation", label: "Automation", num: "02" },
+  { href: "#process", label: "Process", num: "03" },
+  { href: "#why", label: "Why us", num: "04" },
+  { href: "#testimonials", label: "Clients", num: "05" },
 ];
+
+export const hero = {
+  kicker: "AI-first IT services & consulting",
+  // Rendered one line per entry; the `em` line is set in italic accent type.
+  lines: [
+    { text: "We weave" },
+    { text: "AI & automation", em: true },
+    { text: "into the way your" },
+    { text: "business works." },
+  ],
+  primaryCta: { href: "#contact", label: "Start your project" },
+  secondaryCta: { href: "#services", label: "Explore services" },
+  proof: [
+    "Five-star client reviews",
+    "Clients in the US, UK, Canada & Pakistan",
+    "Delivered on time or ahead of schedule",
+  ],
+};
+
+export const sectionHeads = {
+  services: {
+    label: "Services",
+    title: "AI-first services, from model to app.",
+    body: "AI agents, automation and data science, plus the full-stack web and mobile apps that put them in your users' hands. One team covers the whole journey.",
+  },
+  automation: {
+    label: "Automation spotlight",
+    title: "Hours of manual work, turned into workflows that run themselves.",
+    body: "Most teams lose hours every week to copy-paste, status updates and repetitive decisions. We find that work and hand it to reliable automations and AI agents, with your team still in control.",
+    points: [
+      { title: "Copy-paste", body: "Moving the same data between email, spreadsheets and your CRM." },
+      { title: "Status updates", body: "Writing and chasing the same updates every day." },
+      { title: "Repetitive decisions", body: "Sorting, routing and approving things by the same rules." },
+    ],
+  },
+  process: {
+    label: "Process",
+    title: "A clear path from idea to production.",
+  },
+  why: {
+    label: "Why NextLoom",
+    title: "What working with us feels like.",
+  },
+  testimonials: {
+    label: "Client reviews",
+    title: "In our clients' words.",
+    source: "Reviews from Dr. Bushra's freelance profile, lightly trimmed.",
+  },
+  contact: {
+    label: "Let's build",
+    title: "Tell us what slows your team down.",
+    titleLines: ["Tell us what", "slows your team down."],
+    body: "Share a few details about your project. We'll reply within one business day with next steps and a free consultation slot.",
+  },
+};
+
+/**
+ * Illustrative walkthrough for the automation showcase.
+ * This is an EXAMPLE of how a workflow behaves, not a real client case. The UI labels it as such.
+ */
+export const flowExample = {
+  label: "Example workflow · illustrative",
+  input: {
+    source: "support@ inbox",
+    subject: "Order #4471 arrived damaged, can I get a replacement?",
+  },
+  outputs: [
+    {
+      status: "Email received",
+      lines: [
+        ["Source", "support@ inbox"],
+        ["Received", "09:14"],
+        ["Attachments", "2 photos"],
+      ],
+    },
+    {
+      status: "Request understood",
+      lines: [
+        ["Intent", "Replacement request"],
+        ["Order", "#4471"],
+        ["Sentiment", "Frustrated"],
+        ["Priority", "High"],
+      ],
+    },
+    {
+      status: "Routed to Returns agent",
+      lines: [
+        ["Policy match", "Damaged on arrival"],
+        ["Owner", "Returns agent"],
+        ["Fallback", "Support lead"],
+      ],
+    },
+    {
+      status: "Actions prepared",
+      lines: [
+        ["ERP", "Replacement order drafted"],
+        ["CRM", "Case updated"],
+        ["Reply", "Draft written, tone: apologetic"],
+      ],
+    },
+    {
+      status: "Waiting for approval",
+      lines: [
+        ["Guardrail", "Order value above auto-approve limit"],
+        ["Approver", "Support lead"],
+        ["Audit log", "All steps recorded"],
+      ],
+    },
+  ] as { status: string; lines: [string, string][] }[],
+};
 
 export const techStack = [
   "Python",
@@ -32,7 +143,6 @@ export const techStack = [
 ];
 
 export type Service = {
-  icon: string;
   title: string;
   body: string;
   ticks?: string[];
@@ -41,47 +151,39 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    icon: "🤖",
     title: "AI Agents & Multi-Agent Systems",
     body: "Custom agents that handle real tasks inside your existing tools, with smart task routing, safety guardrails and a clear admin dashboard.",
     ticks: ["Support, sales & ops agents", "Tool & API integrations", "Human-in-the-loop controls"],
     featured: true,
   },
   {
-    icon: "⚙️",
     title: "Workflow & Business Automation",
     body: "We map your manual processes, then automate them: data entry, reporting, document processing, approvals and notifications.",
     ticks: ["Process mapping & ROI audit", "n8n / Make / custom pipelines", "CRM, ERP & email automation"],
     featured: true,
   },
   {
-    icon: "🧠",
     title: "Machine Learning & Data Science",
     body: "Classification, forecasting, NLP and sentiment analysis, from data cleaning and feature engineering to well-optimized models.",
   },
   {
-    icon: "💬",
     title: "LLM Apps & RAG",
     body: "Chatbots and assistants grounded in your own documents and data, with evaluation, monitoring and cost control built in.",
   },
   {
-    icon: "📊",
     title: "Data Engineering & Dashboards",
     body: "Reliable pipelines and dashboards that turn raw data into insights your team can act on.",
   },
   {
-    icon: "🧭",
     title: "AI Strategy & IT Consulting",
     body: "Find where AI actually pays off. We assess, prioritize, and plan a roadmap that fits your stack, budget and timeline.",
   },
   {
-    icon: "🖥️",
     title: "Full-Stack Web Development",
     body: "Complete web applications built end to end, from interface and backend to database, APIs and deployment, ready to grow with your business.",
     ticks: ["Web apps, portals & SaaS products", "Frontend, backend, APIs & databases", "Cloud deployment & ongoing support"],
   },
   {
-    icon: "📱",
     title: "Mobile App Development",
     body: "Fast, reliable mobile apps for iOS and Android, designed around your users and connected to your systems, data and AI features.",
     ticks: ["iOS & Android apps", "Native or cross-platform builds", "AI features & backend integration"],
